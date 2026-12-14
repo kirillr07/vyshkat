@@ -132,18 +132,3 @@ _repository.Verify(r => r.Add(It.IsAny<IInventoryItem>()), Times.Never);
 Здесь `IServiceCenter` подменён моком, который всегда отклоняет и проверяется, что репозиторий не вызывается. Это прямая проверка DIP: `FleetService` не знает, что за техосмотр ему подсунули.
 
 Аналогично в `FleetReportServiceTests` подменяется `IFleetRepository` - отчёты тестируются без реального хранилища.
-
----
-
-## Роль ИИ
-
-**Что сделал ИИ:**
-- сгенерировал `ConsoleAppMenu.cs` (меню, ввод, вывод, билдеры объектов);
-- сгенерировал тесты (`ServiceCenterTests`, `FleetServiceTests`, `FleetReportServiceTests`).
-
-**Что сделано самостоятельно:**
-- вся доменная модель (`Domain/Abstractions`, `Domain/Vehicles`, `Domain/Gear`, `Domain/Services`);
-- `FleetService`, `FleetReportService`;
-- `FleetRepository`;
-- `Program.cs` (настройка DI);
-- архитектура решения и распределение по слоям.
